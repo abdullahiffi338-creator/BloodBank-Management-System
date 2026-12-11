@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Bank System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== LOGIN ========== -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-box">
+      <h1>Blood Bank System</h1>
+      <p class="muted">Login to continue</p>
+      <input id="loginUser" placeholder="Username">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button class="btn" onclick="login()">Login</button>
+      <p id="loginError" class="error"></p>
+      <p class="muted small">admin / admin123 &nbsp;|&nbsp; staff / staff123</p>
+    </div>
+  </div>
+
+  <!-- ========== MAIN APP ========== -->
+  <div id="appView" class="hidden">
+
+    <aside class="sidebar">
+      <h2>Blood Bank</h2>
+      <a id="nav-dashboard" onclick="showSection('dashboard')">Dashboard</a>
+      <a id="nav-donors" onclick="showSection('donors')">Donors</a>
+      <a id="nav-units" onclick="showSection('units')">Blood Units</a>
+      <a id="nav-issue" onclick="showSection('issue')">Issue Blood</a>
+      <a id="nav-performance" onclick="showSection('performance')">Performance</a>
+      <a id="nav-ai" onclick="showSection('ai')">Smart Search</a>
+      <div class="user-box">
+        <div id="userInfo"></div>
+        <button class="btn small light" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main>
+
+      <!-- Dashboard -->
+      <section id="sec-dashboard">
+        <h1>Dashboard</h1>
+        <div class="cards" id="summaryCards"></div>
+        <div class="panel">
+          <h3>Available stock by blood group</h3>
+          <div id="stockBars"></div>
+        </div>
+      </section>
+
+      <!-- Donors -->
+      <section id="sec-donors" class="hidden">
+        <h1>Donors</h1>
+
+        <div class="panel">
+          <h3>Add new donor</h3>
+          <div class="form-row">
+            <input id="dName" placeholder="Name">
+            <select id="dGroup"></select>
+            <input id="dAge" type="number" placeholder="Age">
+            <input id="dPhone" placeholder="Phone">
+            <input id="dCity" placeholder="City">
+            <button class="btn" onclick="addDonor()">Add donor</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="form-row">
+            <input id="fSearch" placeholder="Search by name">
+            <select id="fGroup"></select>
+            <select id="fCity"></select>
+            <button class="btn" onclick="loadDonors(1)">Search</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Blood group</th><th>Age</th><th>City</th><th>Phone</th><th>Action</th></tr>
+            </thead>
+            <tbody id="donorRows"></tbody>
+          </table>
+          <div class="pager">
+            <button class="btn small" id="donorPrev" onclick="loadDonors(donorPage - 1)">Previous</button>
+            <span id="donorInfo"></span>
+            <button class="btn small" id="donorNext" onclick="loadDonors(donorPage + 1)">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blood units -->
+      <section id="sec-units" class="hidden">
+        <h1>Blood Units</h1>
+        <div class="panel">
+          <div class="form-row">
+            <select id="uStatus">
+              <option value="">All status</option>
+              <option value="available">available</option>
+              <option value="reserved">reserved</option>
+              <option value="issued">issued</option>
+            </select>
+            <select id="uGroup"></select>
+            <button class="btn" onclick="loadUnits(1)">Filter</button>
+            <button class="btn dark" onclick="concurrencyTest()">Concurrency test (2 users, same unit)</button>
+          </div>
+          <div id="concResult" class="result"></div>
+          <table>
+            <thead>
+              <tr><th>Unit ID</th><th>Blood group</th><th>Status</th><th>Expiry date</th><th>Reserved by</th><th>Action</th></tr>
+            </thead>
+            <tbody id="unitRows"></tbody>
+          </table>
+          <div class="pager">
+            <button class="btn small" id="unitPrev" onclick="loadUnits(unitPage - 1)">Previous</button>
+            <span id="unitInfo"></span>
+            <button class="btn small" id="unitNext" onclick="loadUnits(unitPage + 1)">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Issue blood (transaction) -->
+      <section id="sec-issue" class="hidden">
+        <h1>Issue Blood (Transaction)</h1>
+        <div class="panel">
+          <div class="form-row">
+            <input id="iHospital" placeholder="Hospital name">
+            <select id="iGroup"></select>
+            <input id="iQty" type="number" value="2" min="1">
+            <label class="check"><input type="checkbox" id="iFail"> Simulate failure (rollback)</label>
+            <button class="btn" onclick="issueBlood()">Issue blood</button>
+          </div>
+          <div id="issueResult" class="result"></div>
+        </div>
+        <div class="panel">
+          <h3>Recent requests</h3>
+          <table>
+            <thead>
+              <tr><th>Hospital</th><th>Blood group</th><th>Quantity</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody id="requestRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Performance -->
+      <section id="sec-performance" class="hidden">
+        <h1>Performance (Indexes and Explain)</h1>
+        <div class="panel">
+          <p class="muted">Query tested: bloodGroup = O+ and status = available</p>
+          <div class="form-row">
+            <button class="btn dark" onclick="dropIndex()">1. Drop index</button>
+            <button class="btn" onclick="runExplain()">2. Run explain</button>
+            <button class="btn dark" onclick="createIndex()">3. Create index</button>
+            <button class="btn" onclick="runExplain()">4. Run explain again</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Documents examined</th><th>Documents returned</th><th>Time (ms)</th><th>Scan type</th></tr>
+            </thead>
+            <tbody id="explainRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Smart search -->
+      <section id="sec-ai" class="hidden">
+        <h1>Smart Search</h1>
+        <div class="panel">
+          <p class="muted">Example: find O+ donors in Lahore older than 30</p>
+          <div class="form-row">
+            <input id="aiText" class="wide" placeholder="Type your search in plain English">
+            <button class="btn" onclick="aiSearch()">Search</button>
+          </div>
+          <h3>MongoDB filter created</h3>
+          <pre id="aiFilter" class="code"></pre>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Blood group</th><th>Age</th><th>City</th><th>Phone</th></tr>
+            </thead>
+            <tbody id="aiRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Bank - Save Lives</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <div class="topbar">
+    <span>Blood donation is always FREE. Never pay anyone for it.</span>
+    <span>One donation can save up to 3 lives.</span>
+    <span>Be a hero, donate freely.</span>
+  </div>
+
+  <header class="nav">
+    <div class="logo"><span class="drop"></span> BLOODBANK</div>
+    <nav class="pill">
+      <a href="#home" class="on">Home</a>
+      <a href="#stock">Live Stock</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+    </nav>
+    <a class="btn red" href="app.html">Staff Login</a>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <span class="badge">Blood Bank Management System</span>
+      <h1>Save Lives with<br>a <em>Single Tap</em></h1>
+      <p>BloodBank connects donors and hospitals instantly. Track stock, issue blood safely and find matching donors in seconds.</p>
+      <div class="actions">
+        <button class="btn red big" onclick="openModal('donorModal')">I want to donate</button>
+        <a class="btn ghost big" href="app.html">Open dashboard</a>
+      </div>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="bigdrop"></div>
+      <h3>BLOODBANK</h3>
+      <p id="phoneDonors">Loading...</p>
+      <div class="mini" id="phoneStock"></div>
+    </div></div>
+  </section>
+
+  <section id="stock" class="section">
+    <h2>Live Blood Stock</h2>
+    <p class="sub">Available units right now, straight from the database.</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section id="features" class="section dark2">
+    <h2>Features</h2>
+    <div class="cards">
+      <div class="fcard"><h4>Safe data entry</h4><p>Validation rules reject wrong blood groups and ages.</p></div>
+      <div class="fcard"><h4>Fast search</h4><p>Indexes find donors and units quickly.</p></div>
+      <div class="fcard"><h4>Live stock</h4><p>Aggregation counts available units per blood group.</p></div>
+      <div class="fcard"><h4>Safe issuing</h4><p>Transactions make issuing all-or-nothing.</p></div>
+      <div class="fcard"><h4>No double booking</h4><p>Concurrency control stops two users taking one unit.</p></div>
+      <div class="fcard"><h4>Role access</h4><p>Only admins can delete donors.</p></div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2>How It Works</h2>
+    <div class="cards">
+      <div class="fcard"><div class="step">1</div><h4>Register</h4><p>Donors sign up with their blood group and city.</p></div>
+      <div class="fcard"><div class="step">2</div><h4>Request</h4><p>Hospitals send a request for the blood they need.</p></div>
+      <div class="fcard"><div class="step">3</div><h4>Issue</h4><p>Staff issue matching units safely and the stock updates.</p></div>
+    </div>
+  </section>
+
+  <footer>Blood Bank System | University of Lahore | MongoDB Lab</footer>
+
+    <button class="btn red big float" onclick="openModal('requestModal')">Need blood now</button>
+
+  <div class="modal" id="donorModal"><div class="modal-box">
+    <h3>Become a donor</h3>
+    <input id="dName" placeholder="Full name">
+    <select id="dGroup"></select>
+    <input id="dAge" type="number" placeholder="Age">
+    <input id="dPhone" placeholder="Phone">
+    <input id="dCity" placeholder="City">
+    <p class="msg" id="dMsg"></p>
+    <button class="btn red" onclick="submitDonor()">Register</button>
+    <button class="btn ghost" onclick="closeModal('donorModal')">Close</button>
+  </div></div>
+
+  <div class="modal" id="requestModal"><div class="modal-box">
+    <h3>Request blood</h3>
+    <input id="rHospital" placeholder="Hospital name">
+    <select id="rGroup"></select>
+    <input id="rQty" type="number" value="1" min="1">
+    <label><input type="checkbox" id="rUrgent"> This is an emergency (urgent)</label>
+    <p class="msg" id="rMsg"></p>
+    <button class="btn red" onclick="submitRequest()">Send request</button>
+    <button class="btn ghost" onclick="closeModal('requestModal')">Close</button>
+  </div></div>
+
+  <script src="home.js"></script>
+</body>
+</html>

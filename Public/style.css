@@ -1,0 +1,88 @@
+* { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+body { margin: 0; background: #f4f5f7; color: #222; }
+.hidden { display: none !important; }
+.muted { color: #777; }
+.small { font-size: 13px; }
+.error { color: #c0392b; min-height: 20px; }
+
+/* Login */
+.login-wrap { display: flex; align-items: center; justify-content: center; height: 100vh; background: #8b0000; }
+.login-box { background: white; padding: 30px; border-radius: 10px; width: 340px; text-align: center; }
+.login-box input { width: 100%; margin-bottom: 10px; }
+
+/* Layout */
+#appView { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: #8b0000; color: white; padding: 20px 0; display: flex; flex-direction: column; }
+.sidebar h2 { margin: 0 20px 20px; }
+.sidebar a { padding: 12px 20px; cursor: pointer; color: #f3d6d6; }
+.sidebar a:hover { background: #a31515; }
+.sidebar a.active { background: #5c0000; color: white; font-weight: bold; }
+.user-box { margin-top: auto; padding: 20px; font-size: 14px; }
+main { flex: 1; padding: 25px; overflow-x: auto; }
+h1 { margin-top: 0; }
+
+/* Cards */
+.cards { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; }
+.card { background: white; padding: 18px 25px; border-radius: 8px; min-width: 160px; border-left: 5px solid #8b0000; }
+.card .num { font-size: 28px; font-weight: bold; }
+.card .label { color: #777; font-size: 14px; }
+
+/* Panels, forms */
+.panel { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; }
+input, select { padding: 9px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+input.wide { flex: 1; min-width: 250px; }
+.check { font-size: 14px; }
+.check input { margin-right: 5px; }
+
+/* Buttons */
+.btn { background: #8b0000; color: white; border: none; padding: 9px 16px; border-radius: 5px; cursor: pointer; font-size: 14px; }
+.btn:hover { background: #a31515; }
+.btn:disabled { background: #bbb; cursor: not-allowed; }
+.btn.dark { background: #333; }
+.btn.light { background: white; color: #8b0000; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn.danger { background: #c0392b; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th { background: #f0f0f0; text-align: left; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #e5e5e5; font-size: 14px; }
+.pager { display: flex; gap: 15px; align-items: center; justify-content: center; margin-top: 15px; }
+
+/* Stock bars */
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.bar-label { width: 40px; font-weight: bold; }
+.bar { flex: 1; background: #eee; border-radius: 4px; height: 18px; }
+.bar-fill { background: #8b0000; height: 100%; border-radius: 4px; }
+
+/* Status tags */
+.tag { padding: 2px 8px; border-radius: 10px; font-size: 12px; color: white; }
+.tag.available { background: #27ae60; }
+.tag.reserved { background: #e67e22; }
+.tag.issued { background: #7f8c8d; }
+
+.result { margin-bottom: 10px; font-size: 15px; }
+.code { background: #272822; color: #a6e22e; padding: 12px; border-radius: 6px; min-height: 40px; }
+
+/* Message popup */
+#toast { position: fixed; bottom: 25px; right: 25px; padding: 14px 20px; border-radius: 6px; color: white; opacity: 0; transition: opacity 0.3s; max-width: 380px; }
+#toast.show { opacity: 1; }
+#toast.ok { background: #27ae60; }
+#toast.error { background: #c0392b; }
+
+/* Dark theme for the dashboard */
+body { background: #0b0b0e; color: #eee; }
+.login-wrap { background: #0b0b0e; }
+.login-box, .panel, .card { background: #17171c; color: #eee; }
+.sidebar { background: #150808; }
+.sidebar a.active { background: #b3121b; }
+th { background: #22222a; }
+th, td { border-bottom-color: #2c2c35; }
+input, select { background: #0b0b0e; color: #eee; border-color: #3a3a44; }
+.bar { background: #2c2c35; }
+.muted { color: #999; }
+.btn, .bar-fill, .card { background-color: #e11d2a; }
+.card { background: #17171c; border-left-color: #e11d2a; }
+.btn.dark { background: #333; }
+.btn.light { background: #fff; color: #b3121b; }
